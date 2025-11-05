@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 生日快乐！ 🎂</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a2a;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            color: #ff1493;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .content {
+            font-size: 1.5rem;
+            color: #ff69b4;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .final-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .final-text {
+            font-size: 1.8rem;
+            margin: 1rem 0;
+            color: #ff69b4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="message" id="message">
+            <div class="title">🎂 生日快乐！ 🎂</div>
+            <div class="content" id="content">✨ 最漂亮的女孩许倩影 ✨</div>
+        </div>
+    </div>
+
+    <script>
+        // 祝福语列表
+        const messages = [
+            "✨ 最漂亮的女孩许倩影 ✨",
+            "🎉 今天是属于你的特别日子呀～ 🎉",
+            "💝 想对你说，认识你真好 💝",
+            "🌈 在那些开心或不开心的时刻 🌈",
+            "🌟 你就像一束温柔的光 🌟",
+            "💫 悄悄照亮了我的小世界 💫",
+            "🌷 你的善良、乐观和坚韧 🌷",
+            "🎀 都在悄悄影响着我 🎀",
+            "💕 让我也想成为更温暖的人 💕",
+            "📸 还记得我们一起吐槽的瞬间 📸",
+            "🎬 一起分享视频的快乐 🎬",
+            "🌙 一起在深夜畅聊心事 🌙",
+            "🎈 那些看似平凡的日常 🎈",
+            "💖 因为有你而变得格外珍贵 💖",
+            "🚀 往后的日子里 🚀",
+            "🎁 愿你被世界温柔以待 🎁",
+            "🌸 永远保持这份纯粹与热爱 🌸"
+        ];
+
+        // 创建心形
+        function createHearts() {
+            const container = document.getElementById('container');
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // 显示消息
+        let currentIndex = 0;
+        const contentElement = document.getElementById('content');
+        
+        function showNextMessage() {
+            if (currentIndex < messages.length) {
+                contentElement.textContent = messages[currentIndex];
+                currentIndex++;
+                setTimeout(showNextMessage, 3000);
+            } else {
+                showFinalMessage();
+            }
+        }
+
+        // 显示结束消息
+        function showFinalMessage() {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `
+                <div class="final-message">
+                    <div class="final-text">🎉 祝福结束！ 🎉</div>
+                    <div class="final-text">💝 再次祝你生日快乐！ 💝</div>
+                    <div class="final-text">🌈 愿你永远幸福快乐！ 🌈</div>
+                    <div class="final-text" style="font-size: 1.2rem; color: #cccccc; margin-top: 2rem;">
+                        ✨ 点击屏幕任意位置关闭 ✨
+                    </div>
+                </div>
+            `;
+            
+            // 添加点击关闭功能
+            document.body.addEventListener('click', function() {
+                document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0a0a2a;color:#ff69b4;font-size:1.5rem;">感谢观看！页面已关闭</div>';
+            });
+        }
+
+        // 初始化
+        createHearts();
+        setTimeout(showNextMessage, 2000);
+    </script>
+</body>
+</html>
